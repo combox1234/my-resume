@@ -218,7 +218,7 @@ const Hero: React.FC = () => {
             </button>
             {/* Resume Iframe */}
             <iframe
-              src="/Parth_Patil_resume.pdf"
+              src="/ParthPatil_resume.pdf"
               title="Resume"
               className="w-full h-full rounded-xl"
             />
