@@ -15,6 +15,13 @@ const Certifications: React.FC = () => {
 
   const certifications: Certification[] = [
     {
+      id: 'intellicloud-solutions',
+      title: 'Salesforce Marketing Internship',
+      issuer: 'Intellicloud Solutions Pvt. Ltd.',
+      date: '2026',
+      image: '/certificates/parth certificate/Intellicloud Solutions.png'
+    },
+    {
       id: 'digital-nexus-ai',
       title: 'GenAI/LLM Internship',
       issuer: 'Digital Nexus AI',
@@ -113,8 +120,9 @@ const Certifications: React.FC = () => {
     };
   }, []);
 
-  const experienceCerts = certifications.filter(c => c.id === 'digital-nexus-ai');
-  const skillCerts = certifications.filter(c => c.id !== 'digital-nexus-ai');
+  const experienceIds = new Set(['intellicloud-solutions', 'digital-nexus-ai']);
+  const experienceCerts = certifications.filter(c => experienceIds.has(c.id));
+  const skillCerts = certifications.filter(c => !experienceIds.has(c.id));
 
   return (
     <section id="certifications" className="py-20 relative">

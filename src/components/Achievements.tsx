@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { Award, BookOpen, Code, Trophy, Users, Target, Star, Medal } from "lucide-react";
+import { Award, BookOpen, Code, Trophy, Users, Target, Star, Medal, Cloud } from "lucide-react";
 
 interface Achievement {
   id: string;
@@ -14,6 +14,22 @@ const Achievements: React.FC = () => {
   const achievementRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const achievements: Achievement[] = [
+    {
+      id: 'internship-intellicloud',
+      title: 'Salesforce Marketing Intern @ Intellicloud Solutions',
+      description: 'Worked as a Salesforce Marketing Intern at Intellicloud Solutions Private Limited, gaining hands-on industry experience in Salesforce ecosystem workflows and corporate operations.',
+      icon: <Star className="text-teal-400" size={24} />,
+      category: 'technical',
+      date: 'Jul 2026 - Oct 2026'
+    },
+    {
+      id: 'trailhead-ranger',
+      title: 'Salesforce Trailhead - Ranger Badge',
+      description: 'Achieved the Trailhead Ranger Badge on Salesforce Trailhead, demonstrating hands-on proficiency across Salesforce administration, development, and cloud concepts.',
+      icon: <Award className="text-teal-400" size={24} />,
+      category: 'technical',
+      date: '2026'
+    },
     {
       id: 'internship-digital-nexus',
       title: 'GenAI/LLM Intern @ Digital Nexus AI',
@@ -302,9 +318,9 @@ const Achievements: React.FC = () => {
           <div className="mt-16">
             <h3 className="text-2xl font-bold text-white mb-8 text-center flex items-center justify-center gap-3">
               <Medal className="text-teal-400" size={28} />
-              Coding Profiles & Rankings
+              Developer Profiles & Rankings
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
               {/* HackerRank Card */}
               <a
                 href="https://www.hackerrank.com/profile/yarparth1"
@@ -378,6 +394,43 @@ const Achievements: React.FC = () => {
                   <div className="text-gray-400">
                     <p>Data Structures & Algorithms</p>
                     <p>Regular Contest Participation</p>
+                  </div>
+                </div>
+              </a>
+
+              {/* Salesforce Trailhead Card */}
+              <a
+                href="https://www.salesforce.com/trailblazer/parthscombox"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl p-6 border border-gray-700 hover:border-blue-500 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl text-center block group"
+              >
+                <div className="relative mb-6">
+                  {/* Profile Photo Circle */}
+                  <div className="w-20 h-20 mx-auto rounded-full overflow-hidden border-4 border-blue-500 group-hover:border-blue-400 transition-colors">
+                    <img
+                      src="/Photo/WhatsApp_Image_2026-02-21_at_11.24.38_PM-removebg-preview.png"
+                      alt="Parth Patil"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  {/* Platform Logo Badge */}
+                  <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center border-4 border-gray-900">
+                    <Cloud className="w-5 h-5 text-white" />
+                  </div>
+                </div>
+
+                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
+                  Salesforce Trailhead
+                </h3>
+                <div className="space-y-2 text-sm">
+                  <div className="bg-blue-500/10 rounded-lg p-3 border border-blue-500/20">
+                    <p className="text-blue-400 font-bold">Ranger Badge</p>
+                    <p className="text-gray-300">Trailblazer Profile</p>
+                  </div>
+                  <div className="text-gray-400">
+                    <p>Apex, LWC & Admin</p>
+                    <p>Salesforce Ecosystem</p>
                   </div>
                 </div>
               </a>

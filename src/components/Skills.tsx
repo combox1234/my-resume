@@ -8,6 +8,7 @@ import {
   Users,
   Cpu,
   BookOpen,
+  Cloud,
 } from "lucide-react";
 
 interface Skill {
@@ -30,7 +31,6 @@ const Skills: React.FC = () => {
     { name: "C++", category: "languages" },
     { name: "Java 21", category: "languages" },
     { name: "Python", category: "languages" },
-    { name: "JavaScript(basics)", category: "languages" },
     { name: "C", category: "languages" },
     { name: "HTML5", category: "web" },
     { name: "CSS3", category: "web" },
@@ -65,6 +65,12 @@ const Skills: React.FC = () => {
     { name: "AWS S3", category: "cloud" },
     { name: "AWS RDS", category: "cloud" },
     { name: "AWS DynamoDB", category: "cloud" },
+    { name: "Salesforce Apex", category: "salesforce" },
+    { name: "LWC (Lightning Web Components)", category: "salesforce" },
+    { name: "Salesforce Admin", category: "salesforce" },
+    { name: "Experience Cloud", category: "salesforce" },
+    { name: "Agentforce (Learning)", category: "salesforce" },
+    { name: "PD1 (Ongoing)", category: "salesforce" },
     { name: "Retrieval-Augmented Generation (RAG)", category: "cs" },
     { name: "LangChain", category: "cs" },
     { name: "Chroma (Vector Database)", category: "cs" },
@@ -128,6 +134,12 @@ const Skills: React.FC = () => {
       color: "indigo",
     },
     {
+      id: "salesforce",
+      label: "Salesforce",
+      icon: <Cloud className="w-5 h-5" />,
+      color: "cyan",
+    },
+    {
       id: "soft",
       label: "Soft Skills",
       icon: <Users className="w-5 h-5" />,
@@ -161,6 +173,7 @@ const Skills: React.FC = () => {
         "bg-yellow-500/10 border-yellow-500/30 text-yellow-400 hover:bg-yellow-500/20 hover:border-yellow-500",
       pink: "bg-pink-500/10 border-pink-500/30 text-pink-400 hover:bg-pink-500/20 hover:border-pink-500",
       indigo: "bg-indigo-500/10 border-indigo-500/30 text-indigo-400 hover:bg-indigo-500/20 hover:border-indigo-500",
+      cyan: "bg-cyan-500/10 border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20 hover:border-cyan-500",
     };
     return colorMap[color as keyof typeof colorMap] || colorMap.teal;
   };
@@ -176,6 +189,7 @@ const Skills: React.FC = () => {
       yellow: "bg-yellow-500 text-black border-yellow-500",
       pink: "bg-pink-500 text-white border-pink-500",
       indigo: "bg-indigo-500 text-white border-indigo-500",
+      cyan: "bg-cyan-500 text-black border-cyan-500",
     };
     return colorMap[color as keyof typeof colorMap] || colorMap.teal;
   };

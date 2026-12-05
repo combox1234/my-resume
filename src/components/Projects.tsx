@@ -17,6 +17,18 @@ const Projects: React.FC = () => {
   
   const projects: Project[] = [
     {
+      id: 'prism-marketing-automation',
+      title: 'Prism — RAG Marketing Automation (Internship)',
+      description: 'Contributed to Prism, an internal multi-tenant RAG marketing automation platform at Intellicloud Solutions for generating posters, banners, and email content.',
+      technologies: ['Python', 'FastAPI', 'React', 'n8n', 'MongoDB', 'SQLite', 'RAG', 'JWT', 'OAuth'],
+      image: 'https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg',
+      features: [
+        'Developed FastAPI backend APIs and React UI backed by SQLite and MongoDB with multi-tenant company support',
+        'Integrated n8n workflows to automate email delivery, notifications, and content scheduling',
+        'Implemented JWT authentication, OAuth integration, RBAC, and user session management'
+      ]
+    },
+    {
       id: 'multi-language-debugger',
       title: 'Multi-language Code Debugger (Internship)',
       description: 'Built a multi-language code debugger supporting C++, Python, and Java using automated language detection.',
@@ -129,34 +141,36 @@ const ProjectCard: React.FC<CardProps> = ({ project, activeProject, setActivePro
           alt={project.title} 
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className={`absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 transition-opacity duration-300 ${
-          activeProject === project.id ? 'opacity-100' : ''
-        }`}>
-          <div className="flex space-x-4">
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-teal-500 text-black rounded-full hover:bg-teal-400 transition-colors transform hover:scale-110"
-                aria-label={`GitHub repository for ${project.title}`}
-              >
-                <Github size={24} />
-              </a>
-            )}
-            {project.link && (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-teal-500 text-black rounded-full hover:bg-teal-400 transition-colors transform hover:scale-110"
-                aria-label={`Live demo for ${project.title}`}
-              >
-                <ExternalLink size={24} />
-              </a>
-            )}
+        {(project.github || project.link) && (
+          <div className={`absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 transition-opacity duration-300 ${
+            activeProject === project.id ? 'opacity-100' : ''
+          }`}>
+            <div className="flex space-x-4">
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 bg-teal-500 text-black rounded-full hover:bg-teal-400 transition-colors transform hover:scale-110"
+                  aria-label={`GitHub repository for ${project.title}`}
+                >
+                  <Github size={24} />
+                </a>
+              )}
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 bg-teal-500 text-black rounded-full hover:bg-teal-400 transition-colors transform hover:scale-110"
+                  aria-label={`Live demo for ${project.title}`}
+                >
+                  <ExternalLink size={24} />
+                </a>
+              )}
+            </div>
           </div>
-        </div>
+        )}
       </div>
       
       {/* Text content */}
@@ -167,7 +181,7 @@ const ProjectCard: React.FC<CardProps> = ({ project, activeProject, setActivePro
         <div className="mb-4">
           <h4 className="text-sm font-semibold text-gray-300 mb-2">Key Features:</h4>
           <ul className="space-y-1">
-            {project.features.slice(0, 3).map((feature, index) => (
+            {project.features.map((feature, index) => (
               <li key={index} className="text-gray-400 text-xs flex items-start">
                 <span className="text-teal-400 mr-2">•</span> {feature}
               </li>
